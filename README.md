@@ -1,16 +1,22 @@
-# React + Vite
+EX - Autocomplete
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Milestone 1: Creare un campo di ricerca e mostrare la lista dei suggerimenti
+Crea un campo di input (<input type="text">) in cui l’utente può digitare.
 
-Currently, two official plugins are available:
+Effettua una chiamata API a: 
+/products?search=[query]
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+La query deve essere sostituita con il testo digitato.
+Mostra i risultati API sotto l'input in una tendina di suggerimenti.
 
-## React Compiler
+Se l'utente cancella il testo, la tendina scompare.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Expanding the ESLint configuration
+Obiettivo: Mostrare suggerimenti dinamici in base alla ricerca dell'utente.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+📌 Milestone 2: Implementare il Debounce per Ottimizzare la Ricerca
+Attualmente, ogni pressione di tasto esegue una richiesta API. Questo è inefficiente!
+Implementa una funzione di debounce per ritardare la chiamata API fino a quando l’utente smette di digitare per un breve periodo (es. 300ms)
+Dopo l’implementazione, verifica che la ricerca non venga eseguita immediatamente a ogni tasto premuto, ma solo dopo una breve pausa.
+
+Obiettivo: Ridurre il numero di richieste API e migliorare le prestazioni.
