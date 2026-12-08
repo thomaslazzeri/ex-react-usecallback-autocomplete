@@ -12,7 +12,10 @@ const App = () => {
     }
 
     try {
-      const res = await fetch(`http://localhost:3333/products?search=${text}`);
+      const res = await fetch(`http://localhost:3333/products?search=${encodeURIComponent(text)}`);
+      if (!res.ok) {
+        throw new Error(`Errore HTTP: ${res.status}`);
+      }
       const data = await res.json();
       setSuggestions(data);
     } catch (error) {
