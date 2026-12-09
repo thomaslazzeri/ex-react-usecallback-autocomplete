@@ -55,19 +55,13 @@ export default App; */
 // Milestone 2
 
 import "./App.css";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useCallback } from "react";
 
 const App = () => {
   const [query, setQuery] = useState('');
   const [suggestions, setSuggestions] = useState([]);
-  const timeoutRef = useRef(null);
 
-  const fetchProducts = async (text) => {
-    if (!text.trim()) {
-      setSuggestions([]);
-      return;
-    }
-
+  const fetchProducts = useCallback(async (text) => {
     try {
       const res = await fetch(`http://localhost:3333/products?search=${encodeURIComponent(text)}`);
       if (!res.ok) {
@@ -78,32 +72,24 @@ const App = () => {
     } catch (error) {
       console.error(error);
     }
-  };
+  }, []);
 
-  const handleChange = (e) => {
-    const value = e.target.value;
-    setQuery(value);
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-    }
-
-    if (!value.trim()) {
+  useEffect(() => {
+    if (!query.trim()) {
       setSuggestions([]);
       return;
     }
 
-    timeoutRef.current = setTimeout(() => {
-      fetchProducts(value);
+    const timer = setTimeout(() => {
+      fetchProducts(query);
     }, 300);
-  };
 
-  useEffect(() => {
-    return () => {
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-      }
-    };
-  }, []);
+    return () => clearTimeout(timer);
+  }, [query, fetchProducts]);
+
+  const handleChange = (e) => {
+    setQuery(e.target.value);
+  }
 
   return (
     <div className="autocomplete">
